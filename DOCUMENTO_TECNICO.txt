@@ -1,0 +1,86 @@
+DOCUMENTO TÉCNICO
+PROYECTO FINAL: DESARROLLO DE UN CHATBOT WEB INTELIGENTE PARA CONSULTA DEL ESTATUTO ORGÁNICO DE LA UASD
+
+Asignatura: Laboratorio de Lenguaje de Programación III – Web
+Modalidad: Individual
+Institución: Universidad Autónoma de Santo Domingo (UASD)
+
+1. INTRODUCCIÓN
+El proyecto consiste en una aplicación web tipo chatbot que facilita la consulta del Estatuto Orgánico de la Universidad Autónoma de Santo Domingo. El usuario puede escribir preguntas en lenguaje natural o seleccionar preguntas sugeridas. El sistema busca fragmentos relacionados en el documento oficial y utiliza inteligencia artificial para redactar una respuesta clara.
+
+2. OBJETIVO GENERAL
+Desarrollar una aplicación web inteligente que integre tecnologías modernas de desarrollo web e inteligencia artificial para la consulta interactiva del Estatuto Orgánico de la UASD.
+
+3. TECNOLOGÍAS UTILIZADAS
+- HTML5: estructura de la interfaz.
+- CSS3: diseño visual adaptable a computadoras, tabletas y teléfonos.
+- JavaScript: interacción del usuario, preguntas sugeridas y comunicación con el servidor.
+- Node.js: entorno de ejecución de JavaScript en el servidor.
+- Express: creación de rutas y servicio de la aplicación web.
+- OpenAI API: interpretación de preguntas y generación de respuestas.
+- pdf-parse: extracción de texto del Estatuto en PDF.
+- dotenv: lectura segura de variables de entorno.
+
+4. ARQUITECTURA DEL SISTEMA
+El sistema utiliza una arquitectura cliente-servidor:
+a) Cliente: public/index.html, public/styles.css y public/script.js muestran la conversación y capturan preguntas.
+b) Servidor: server.js recibe la pregunta mediante /api/chat.
+c) Fuente documental: documentos/estatuto-organico-uasd.pdf contiene el documento oficial.
+d) Procesamiento: el servidor extrae el texto del PDF, divide el contenido en fragmentos y selecciona los más relacionados con la pregunta.
+e) Inteligencia artificial: los fragmentos seleccionados se envían a la API para elaborar una respuesta limitada al contexto suministrado.
+f) Respuesta: el servidor devuelve el texto al navegador.
+
+5. INTEGRACIÓN DE INTELIGENCIA ARTIFICIAL
+Se utiliza la API de OpenAI desde el servidor Node.js. La clave se almacena en el archivo .env y no se expone en el navegador. El sistema envía la pregunta del usuario junto con fragmentos seleccionados del Estatuto. Las instrucciones del modelo indican que debe responder en español, basarse únicamente en el contexto documental y reconocer cuando la información sea insuficiente.
+
+6. USO DEL ESTATUTO ORGÁNICO
+La fuente principal es el PDF oficial publicado por la UASD:
+https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf
+El servidor descarga el archivo, extrae su texto y busca fragmentos relacionados con las palabras de la consulta. La respuesta generada debe estar limitada al contenido recuperado. Para consultas formales se recomienda verificar el documento original.
+
+7. FUNCIONAMIENTO DEL CHATBOT
+1) El usuario abre la aplicación.
+2) Selecciona una pregunta sugerida o escribe una consulta.
+3) JavaScript envía la pregunta al servidor.
+4) Express recibe la solicitud.
+5) El servidor busca fragmentos relacionados en el Estatuto.
+6) La API de inteligencia artificial redacta una respuesta contextualizada.
+7) La respuesta aparece en el área de conversación.
+8) El usuario puede realizar nuevas consultas.
+
+8. FUNCIONALIDADES IMPLEMENTADAS
+- Pantalla principal del chatbot.
+- Área de conversación.
+- Campo de texto y botón para enviar.
+- 35 preguntas sugeridas seleccionables.
+- Historial básico durante la sesión.
+- Diseño responsive.
+- Consulta del PDF oficial.
+- Integración con API de IA.
+- Mensaje cuando no se encuentra información suficiente.
+- Manejo de errores de conexión y de API.
+- Separación de interfaz y servidor.
+
+9. ORGANIZACIÓN DE ARCHIVOS
+chatbot-uasd/
+  public/
+    index.html
+    styles.css
+    script.js
+  documentos/
+    estatuto-organico-uasd.pdf (se descarga al iniciar)
+  server.js
+  descargar-estatuto.js
+  package.json
+  .env.example
+  .gitignore
+  README.txt
+  DOCUMENTO_TECNICO.txt
+  PRESENTACION.txt
+
+10. CONCLUSIÓN
+El proyecto integra desarrollo web e inteligencia artificial para facilitar el acceso a información institucional. La combinación de una interfaz conversacional, búsqueda en el documento oficial y generación de respuestas permite consultar el Estatuto Orgánico de una manera sencilla. La aplicación también incorpora manejo de errores y una estructura de archivos organizada.
+
+11. REFERENCIA
+Universidad Autónoma de Santo Domingo. Estatuto Orgánico. Documento oficial:
+https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf

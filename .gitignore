@@ -1,0 +1,4 @@
+node_modules/
+.env
+documentos/estatuto-organico-uasd.pdf
+npm-debug.log

@@ -1,0 +1,25 @@
+GUION BREVE PARA LA EXPOSICIÓN INDIVIDUAL
+
+Buenos días, profesor y compañeros.
+
+Mi proyecto final se titula “Desarrollo de un Chatbot Web Inteligente para Consulta del Estatuto Orgánico de la UASD”.
+
+El objetivo es facilitar la búsqueda de información del Estatuto Orgánico mediante una interfaz conversacional. El usuario puede escribir una pregunta en lenguaje natural o seleccionar una de las 35 preguntas sugeridas.
+
+Para desarrollar el proyecto utilicé HTML5, CSS3 y JavaScript en la interfaz; Node.js y Express en el servidor; pdf-parse para extraer el texto del documento PDF; y la API de OpenAI para interpretar las preguntas y generar respuestas.
+
+El funcionamiento es el siguiente: el usuario escribe una pregunta, el servidor busca los fragmentos más relacionados dentro del Estatuto oficial y envía ese contexto a la inteligencia artificial. La IA redacta una respuesta basada en esos fragmentos. Si no encuentra información suficiente, el sistema lo indica.
+
+La clave de la API se guarda en una variable de entorno y no en el código visible del navegador.
+
+DEMOSTRACIÓN
+1. Mostrar la pantalla principal.
+2. Seleccionar una pregunta sugerida, por ejemplo: “¿Cuál es la misión de la UASD?”.
+3. Esperar y explicar la respuesta.
+4. Escribir una pregunta nueva.
+5. Mostrar que se pueden realizar consultas consecutivas.
+6. Mostrar el enlace al PDF oficial.
+
+Con este proyecto puse en práctica desarrollo web, integración de servicios de inteligencia artificial, procesamiento de documentos, organización del código y diseño responsive.
+
+Muchas gracias.

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chatbot inteligente para consultar el Estatuto Orgánico de la UASD.">
+  <title>Chatbot UASD | Estatuto Orgánico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="marca"><div class="escudo">U</div><div><strong>CHATBOT UASD</strong><span>Consulta del Estatuto Orgánico</span></div></div>
+    <div id="estado" class="estado"><i></i> Conectando...</div>
+  </header>
+
+  <main class="contenedor">
+    <section class="presentacion">
+      <p class="etiqueta">ASISTENTE ACADÉMICO INTELIGENTE</p>
+      <h1>Conoce el Estatuto Orgánico de la UASD</h1>
+      <p>Realiza preguntas en lenguaje natural y consulta información basada en el documento oficial de la Universidad Autónoma de Santo Domingo.</p>
+    </section>
+
+    <section class="panel">
+      <aside class="sugerencias">
+        <h2>Preguntas sugeridas</h2>
+        <p>Selecciona una pregunta para comenzar:</p>
+        <div id="listaPreguntas" class="lista-preguntas"></div>
+        <a class="pdf-link" href="https://postgrado.uasd.edu.do/wp-content/uploads/2024/06/ESTATUTO-ORGANICO-UASD.pdf" target="_blank" rel="noopener">Consultar Estatuto oficial ↗</a>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-titulo"><div><strong>Asistente UASD</strong><small>Respuestas basadas en el Estatuto Orgánico</small></div><button id="limpiar" class="boton-secundario" type="button">Limpiar conversación</button></div>
+        <div id="mensajes" class="mensajes" aria-live="polite">
+          <article class="mensaje bot"><div class="avatar">U</div><div class="burbuja"><strong>¡Bienvenido!</strong><p>Soy el Chatbot UASD. Puedes seleccionar una pregunta sugerida o escribir tu propia consulta sobre el Estatuto Orgánico.</p></div></article>
+        </div>
+        <form id="formulario" class="entrada">
+          <label class="sr-only" for="pregunta">Escribe tu pregunta</label>
+          <input id="pregunta" type="text" maxlength="1200" placeholder="Escribe aquí tu pregunta sobre el Estatuto..." autocomplete="off" required>
+          <button id="enviar" type="submit">Enviar</button>
+        </form>
+        <p class="aviso">Las respuestas se generan mediante IA utilizando fragmentos del Estatuto oficial. Verifica el documento original para consultas formales.</p>
+      </section>
+    </section>
+  </main>
+  <footer>Proyecto Final · Laboratorio de Lenguaje de Programación III – Web · Universidad Autónoma de Santo Domingo</footer>
+  <script src="script.js"></script>
+</body>
+</html>
